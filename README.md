@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Bestoug/glowgraph/releases/latest"><b>Download for macOS</b></a> ·
+  <a href="#windows"><b>Windows</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#performance">Performance</a> ·
   <a href="#privacy">Privacy</a> ·
@@ -132,6 +133,38 @@ A small self-test checks the vault reader against an invented example vault:
 xcrun swiftc -O Quellen/Kern/*.swift Werkzeuge/vaultpruefung/main.swift -o vaultpruefung && ./vaultpruefung
 ```
 
+## Windows
+
+Glowgraph also runs on Windows 11 (64-bit). Windows 10 may work but hasn't been tested. It's the same idea and the same layout maths, rewritten natively in C++ with Direct3D 11: one `Glowgraph.exe` of about 700 KB, no installer and no runtime to install.
+
+**Download:** [`Glowgraph.exe`](https://github.com/Bestoug/glowgraph/releases/download/windows-v0.2.3/Glowgraph.exe) from the [Windows release](https://github.com/Bestoug/glowgraph/releases/tag/windows-v0.2.3).
+
+1. Put `Glowgraph.exe` in a folder of your choice, for example `Documents\Glowgraph`, and start it.
+2. The file isn't code-signed yet, so Windows SmartScreen will warn you the first time. Click **More info → Run anyway**. You only need to do this once.
+3. A small icon appears in the notification area of the taskbar (it may be hidden behind the arrow). Click it to open the menu.
+
+**What's different on Windows:**
+- **Wide and flat**: the sculpture is turned so its flattest side faces you and is fitted into the free area above the taskbar, on every display.
+- **Games stay smooth**: a full-screen game or video pauses only the display it covers. The other displays keep moving.
+- **Menu with two tabs**: *General* (vault, open at login, lock screen, screen saver, motion, frames per second) and *Look* (background, note colours, loose-note colours, shape).
+- **Calm presets instead of a colour picker**: five dark backgrounds, six note colours and six colours for loose notes, each with a name. They're chosen to work together and to stay distinguishable for colour-blind eyes.
+- **Speed and frame rate**: motion *Slow*, *Calm* or *Lively*; 15, 30, 60 or 120 frames per second, with the measured rate shown next to it.
+- **Shape rules**, each switchable: a calm elliptical outline, balanced brightness for large vaults, and loose notes on a flat ring.
+- **Sync status**: if your vault is a Git repository (for example with the Obsidian Git plugin), the status dot shows whether it's up to date. It's a filled dot when everything is fine and a ring with a word when something needs attention, such as an unfinished merge or no sync for a while. Hover over it for details. Glowgraph only reads a few files in `.git` for this and never runs Git or touches the network.
+- **Screen saver and lock screen** work as on the Mac. The screen saver is a real Windows screen saver.
+
+**Measured** on a desktop PC (Ryzen 5 7500F, Radeon RX 9070 XT) with two 1920×1080 displays and a vault of about 1,850 notes: 30 frames per second at about 6.5 % of one CPU core and about 100 MB of memory. These are the author's own measurements, not a benchmark suite.
+
+**Privacy on Windows:** it reads your vault folder, Obsidian's list of vaults (`%APPDATA%\obsidian\obsidian.json`) and, for the sync status, a few files in the vault's `.git` folder. It writes its settings, layout and a small log to `%APPDATA%\Glowgraph`, still images to `Pictures\Glowgraph`, a copy of itself as the screen saver to `%LOCALAPPDATA%\Glowgraph`, and the usual registry entries for open at login and the screen saver. No network.
+
+**Build it yourself** on Linux or WSL with mingw-w64 (`sudo apt install mingw-w64`):
+
+```sh
+./windows/bauen.sh build
+```
+
+The Windows version is younger than the Mac app. Feedback is welcome.
+
 ## FAQ
 
 **Is this an Obsidian plugin?**
@@ -147,7 +180,7 @@ Yes. Glowgraph just reads the local folder, however it gets synced.
 Up to 20,000 notes are read. Very large vaults should work, but they've only been tested with a few hundred notes so far, so feedback is welcome.
 
 **Intel Macs or Windows?**
-Not yet.
+Windows: yes, see [Windows](#windows). Intel Macs: not yet.
 
 ## Licence
 
@@ -185,3 +218,5 @@ Glowgraph is an independent project. It is not affiliated with or endorsed by Ob
 4. Glowgraph sitzt in der Menüleiste und nimmt den Vault, den Obsidian zuletzt offen hatte. Einen anderen wählst du über **Vault → Ordner wählen …**.
 
 Voraussetzung: macOS 14 oder neuer und ein Mac mit Apple-Chip.
+
+**Windows:** Glowgraph gibt es auch für Windows 11 als einzelne `Glowgraph.exe` ([Download](https://github.com/Bestoug/glowgraph/releases/tag/windows-v0.2.3)). Weil die Datei noch nicht signiert ist, warnt Windows beim ersten Start: **Weitere Informationen → Trotzdem ausführen**. Das Menü sitzt im Infobereich der Taskleiste, mit ruhigen Farbvorlagen, wählbarer Bewegung und Bildrate und einem Punkt, der zeigt, ob dein Vault auf dem neuesten Stand ist.
